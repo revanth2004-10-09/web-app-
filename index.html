@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyVault – Premium Flight Booking</title>
+  <meta name="description" content="Book flights with SkyVault – a premium, modern flight booking experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✈</span>
+      <span class="logo-text">SkyVault</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Flights</a>
+      <a href="#">Hotels</a>
+      <a href="#">Packages</a>
+    </div>
+    <button class="nav-cta">Sign In</button>
+  </nav>
+
+  <!-- ===== PAGE 1: SEARCH ===== -->
+  <section id="page-search" class="page active">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag">✦ The Future of Travel</p>
+      <h1 class="hero-title">Where do you want<br /><span class="gradient-text">to fly next?</span></h1>
+      <p class="hero-sub">Discover thousands of routes. Fly in style.</p>
+
+      <div class="search-card glass">
+        <!-- Trip type -->
+        <div class="trip-tabs">
+          <button class="trip-tab active" data-type="one-way">One Way</button>
+          <button class="trip-tab" data-type="round-trip">Round Trip</button>
+          <button class="trip-tab" data-type="multi-city">Multi-City</button>
+        </div>
+
+        <div class="search-fields">
+          <div class="field-group">
+            <label>From</label>
+            <div class="field-wrap">
+              <span class="field-icon">🛫</span>
+              <input id="from-city" type="text" placeholder="Departure city" autocomplete="off" />
+              <div class="suggestions" id="from-suggestions"></div>
+            </div>
+          </div>
+
+          <button class="swap-btn" id="swap-btn" title="Swap cities">⇄</button>
+
+          <div class="field-group">
+            <label>To</label>
+            <div class="field-wrap">
+              <span class="field-icon">🛬</span>
+              <input id="to-city" type="text" placeholder="Arrival city" autocomplete="off" />
+              <div class="suggestions" id="to-suggestions"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Depart</label>
+            <div class="field-wrap">
+              <span class="field-icon">📅</span>
+              <input id="depart-date" type="date" />
+            </div>
+          </div>
+
+          <div class="field-group" id="return-group" style="display:none">
+            <label>Return</label>
+            <div class="field-wrap">
+              <span class="field-icon">📅</span>
+              <input id="return-date" type="date" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Passengers</label>
+            <div class="field-wrap">
+              <span class="field-icon">👤</span>
+              <select id="passengers">
+                <option>1 Adult</option>
+                <option>2 Adults</option>
+                <option>3 Adults</option>
+                <option>4 Adults</option>
+                <option>2 Adults, 1 Child</option>
+                <option>2 Adults, 2 Children</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="search-btn" id="search-btn">
+          <span>Search Flights</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Popular routes -->
+      <div class="popular-routes">
+        <p class="popular-label">Popular Routes</p>
+        <div class="route-pills">
+          <button class="route-pill" data-from="Delhi" data-to="Mumbai">Delhi → Mumbai</button>
+          <button class="route-pill" data-from="Mumbai" data-to="Dubai">Mumbai → Dubai</button>
+          <button class="route-pill" data-from="Bangalore" data-to="Singapore">Bangalore → Singapore</button>
+          <button class="route-pill" data-from="Chennai" data-to="London">Chennai → London</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 2: RESULTS ===== -->
+  <section id="page-results" class="page">
+    <div class="results-header">
+      <button class="back-btn" id="back-to-search">← Back</button>
+      <div class="results-title-block">
+        <h2 id="results-route-title">Delhi → Mumbai</h2>
+        <p id="results-meta">Showing available flights</p>
+      </div>
+      <div class="sort-wrap">
+        <label>Sort by</label>
+        <select id="sort-select">
+          <option value="price">Price</option>
+          <option value="duration">Duration</option>
+          <option value="departure">Departure</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Class filter -->
+    <div class="class-filter">
+      <button class="class-chip active" data-class="all">All Classes</button>
+      <button class="class-chip" data-class="economy">Economy</button>
+      <button class="class-chip" data-class="premium">Premium Economy</button>
+      <button class="class-chip" data-class="business">Business</button>
+      <button class="class-chip" data-class="first">First Class</button>
+    </div>
+
+    <div class="flights-container" id="flights-container">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ===== PAGE 3: FLIGHT DETAIL / CLASS SELECT ===== -->
+  <section id="page-detail" class="page">
+    <div class="results-header">
+      <button class="back-btn" id="back-to-results">← Back</button>
+      <h2>Select Your Class</h2>
+    </div>
+    <div class="detail-hero glass" id="detail-hero"></div>
+    <div class="class-cards-grid" id="class-cards-grid"></div>
+  </section>
+
+  <!-- ===== PAGE 4: PASSENGER DETAILS ===== -->
+  <section id="page-passenger" class="page">
+    <div class="results-header">
+      <button class="back-btn" id="back-to-detail">← Back</button>
+      <h2>Passenger Details</h2>
+    </div>
+    <div class="passenger-layout">
+      <form class="passenger-form glass" id="passenger-form" novalidate>
+        <h3 class="form-section-title">✈ Primary Traveller</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="p-fname" placeholder="John" required />
+            <span class="error-msg" id="err-fname"></span>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="p-lname" placeholder="Doe" required />
+            <span class="error-msg" id="err-lname"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="p-email" placeholder="john@email.com" required />
+            <span class="error-msg" id="err-email"></span>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="p-mobile" placeholder="+91 9876543210" required />
+            <span class="error-msg" id="err-mobile"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="p-dob" />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="p-gender">
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nationality</label>
+            <input type="text" id="p-nationality" placeholder="Indian" />
+          </div>
+          <div class="form-group">
+            <label>Passport / ID Number</label>
+            <input type="text" id="p-passport" placeholder="A1234567" />
+          </div>
+        </div>
+
+        <h3 class="form-section-title" style="margin-top:2rem;">🍽 Meal Preference</h3>
+        <div class="meal-options" id="meal-options">
+          <label class="meal-card"><input type="radio" name="meal" value="veg" checked /><span>🥗
+              Vegetarian</span></label>
+          <label class="meal-card"><input type="radio" name="meal" value="non-veg" /><span>🍗 Non-Veg</span></label>
+          <label class="meal-card"><input type="radio" name="meal" value="vegan" /><span>🌱 Vegan</span></label>
+          <label class="meal-card"><input type="radio" name="meal" value="jain" /><span>🙏 Jain</span></label>
+          <label class="meal-card"><input type="radio" name="meal" value="none" /><span>🚫 No Meal</span></label>
+        </div>
+
+        <h3 class="form-section-title" style="margin-top:2rem;">🧳 Add-ons</h3>
+        <div class="addon-list">
+          <label class="addon-item"><input type="checkbox" id="addon-baggage" /><span>Extra Baggage (15 kg) —
+              ₹1,200</span></label>
+          <label class="addon-item"><input type="checkbox" id="addon-seat" /><span>Seat Selection — ₹499</span></label>
+          <label class="addon-item"><input type="checkbox" id="addon-insurance" /><span>Travel Insurance —
+              ₹299</span></label>
+          <label class="addon-item"><input type="checkbox" id="addon-lounge" /><span>Lounge Access — ₹999</span></label>
+        </div>
+
+        <button type="submit" class="search-btn" style="margin-top:2rem;">
+          <span>Proceed to Review</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <!-- Summary sidebar -->
+      <div class="booking-summary glass" id="booking-summary"></div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 5: CONFIRMATION ===== -->
+  <section id="page-confirm" class="page">
+    <div class="confirm-wrap">
+      <div class="confirm-card glass">
+        <div class="confirm-icon">✅</div>
+        <h2 class="confirm-title">Booking Confirmed!</h2>
+        <p class="confirm-sub">Your boarding pass has been sent to your email.</p>
+        <div class="confirm-details" id="confirm-details"></div>
+        <div class="confirm-actions">
+          <button class="search-btn" id="new-search-btn">Book Another Flight</button>
+          <button class="outline-btn">Download Boarding Pass</button>
+        </div>
+      </div>
+      <div class="confetti-area" id="confetti-area"></div>
+    </div>
+  </section>
+
+  <!-- Firebase v9 compat (works without a bundler/module server) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
